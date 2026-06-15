@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恩雅的小杂货铺 | 生活用品与文具小店</title>
+  <meta name="description" content="恩雅的小杂货铺，为您提供日常生活用品与文具，温馨便利，近在身边。">
+  <meta property="og:title" content="恩雅的小杂货铺">
+  <meta property="og:description" content="恩雅的小杂货铺，为您提供日常生活用品与文具，温馨便利，近在身边。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2e7d52;
+      --green-light: #4caf78;
+      --green-pale: #e8f5ee;
+      --yellow: #f9c846;
+      --yellow-light: #fff8e1;
+      --white: #ffffff;
+      --cream: #fafaf5;
+      --dark: #1a2e22;
+      --grey: #5a6a5e;
+      --grey-light: #e0e8e3;
+      --shadow: 0 4px 24px rgba(46,125,82,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 17px;
+      color: var(--dark);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(46,125,82,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grey);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      background: linear-gradient(145deg, #1a4a2e 0%, #2e7d52 55%, #4caf78 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      background: rgba(249,200,70,0.12);
+      border-radius: 50%;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(249,200,70,0.20);
+      border: 1.5px solid rgba(249,200,70,0.5);
+      color: var(--yellow);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: floatEmoji 3s ease-in-out infinite;
+    }
+
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    #hero h1 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    #hero p.tagline {
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      color: rgba(255,255,255,0.88);
+      max-width: 480px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.6;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+    }
+
+    .btn-wa i { font-size: 1.2rem; }
+
+    /* ─── SECTIONS COMMON ─── */
+    section { padding: 4rem 1.5rem; }
+
+    .section-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 22px; height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+
+    h2.section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.6rem, 5vw, 2.1rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+
+    .about-card {
+      background: var(--green-pale);
+      border-left: 5px solid var(--green);
+      border-radius: 0 16px 16px 0;
+      padding: 1.8rem 2rem;
+      position: relative;
+    }
+
+    .about-card::before {
+      content: '❝';
+      position: absolute;
+      top: -0.5rem; left: 1rem;
+      font-size: 3rem;
+      color: rgba(46,125,82,0.15);
+      line-height: 1;
+    }
+
+    .about-card p {
+      font-size: 1.05rem;
+      color: #2a4a35;
+      line-height: 1.8;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--cream); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 4px solid var(--green);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(46,125,82,0.15);
+    }
+
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .service-price {
+      display: inline-block;
+      margin-top: 0.3rem;
+      background: var(--yellow-light);
+      color: #7a5a00;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      border: 1px solid rgba(249,200,70,0.5);
+    }
+
+    /* ─── HOURS ─── */
+    #hours { background: var(--white); }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hours-table th {
+      background: var(--green);
+      color: var(--white);
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .hours-table td {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.97rem;
+      border-bottom: 1px solid var(--grey-light);
+    }
+
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .hours-table tr:nth-child(even) td { background: var(--green-pale); }
+
+    .hours-table tr:nth-child(odd) td { background: var(--white); }
+
+    .badge-closed {
+      display: inline-block;
+      background: #fdecea;
+      color: #c0392b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      border: 1px solid rgba(192,57,43,0.2);
+    }
+
+    .badge-open {
+      display: inline-block;
+      background: #e8f5ee;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      border: 1px solid rgba(46,125,82,0.2);
+    }
+
+    .hours-note {
+      margin-top: 1rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--yellow-light);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #7a5a00;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(249,200,70,0.4);
+    }
+
+    /* ─── LOCATION ─── */
+    #location { background: var(--cream); }
+
+    .location-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .location-info {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .loc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    .loc-row i {
+      color: var(--green);
+      font-size: 1.1rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, var(--green-pale), #d0ead8);
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: var(--grey);
+    }
+
+    .map-placeholder i { font-size: 2.5rem; color: var(--green); opacity: 0.5; }
+    .map-placeholder p { font-size: 0.9rem; color: var(--grey); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--green); }
+
+    #contact .section-tag { color: rgba(255,255,255,0.7); }
+    #contact .section-tag::before { background: var(--yellow); }
+
+    #contact h2.section-title { color: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .contact-card:hover { background: rgba(255,255,255,0.18); }
+
+    .contact-card i {
+      font-size: 1.8rem;
+      color: var(--yellow);
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-card .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-card .value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .contact-card a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .btn-wa-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 100px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-wa-lg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    }
+
+    .contact-na {
+      background: rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      border: 1.5px dashed rgba(255,255,255,0.25);
+    }
+
+    .contact-na i { color: var(--yellow); margin-right: 0.4rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    footer .footer-logo {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--green-light);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--yellow); }
+
+    .footer-divider {
+      width: 40px; height: 2px;
+      background: var(--green);
+      margin: 0.8rem auto;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🛒 恩雅的小杂货铺</div>
+    <ul class="nav-links">
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#services">商品</a></li>
+      <li><a href="#hours">营业时间</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="section-inner">
+      <div class="hero-badge">🌿 温馨小店 · 生活好物</div>
+      <span class="hero-emoji">🛒</span>
+      <h1>恩雅的小杂货铺</h1>
+      <p class="tagline">生活所需，尽在此处。贴心精选日常用品与文具，让每一天都更美好。</p>
+      <a href="https://wa.me/65" class="btn-wa">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp 联系我们
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-tag">关于我们</div>
+      <h2 class="section-title">小店故事</h2>
+      <div class="about-card">
+        <p>
+          恩雅的小杂货铺是一家充满温情的小店，专注于为顾客提供精心挑选的日常生活用品和各类文具。我们相信，生活中的每一件小物都能为日子增添一份美好与便利。无论是家居必备还是书桌上的小心意，这里都能满足您的需求，欢迎光临。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-tag">我们的商品</div>
+      <h2 class="section-title">精选商品</h2>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div>
+            <div class="service-name">生活用品</div>
+            <span class="service-price">¥10 – ¥20</span>
+          </div>
+          <div class="service-icon">🏠</div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-name">文具</div>
+            <span class="service-price">¥10 – ¥20</span>
+          </div>
+          <div class="service-icon">✏️</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="section-inner">
+      <div class="section-tag">营业时间</div>
+      <h2 class="section-title">何时光临</h2>
+      <table class="hours-table">
+        <thead>
+          <tr>
+            <th><i class="fa-regular fa-calendar" style="margin-right:0.5rem;"></i>星期</th>
+            <th><i class="fa-regular fa-clock" style="margin-right:0.5rem;"></i>时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>星期一</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期二</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期三</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期四</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期五</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期六</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+          <tr>
+            <td>星期日</td>
+            <td><span class="badge-closed">暂不开放</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hours-note">
+        <i class="fa-solid fa-circle-info"></i>
+        营业时间如有变动，请提前通过 WhatsApp 联系我们确认。
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-inner">
+      <div class="section-tag">找到我们</div>
+      <h2 class="section-title">地址位置</h2>
+      <div class="location-card">
+        <div class="location-info">
+          <div class="loc-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>地址暂未提供，请通过 WhatsApp 向我们询问详细位置。</span>
+          </div>
+          <div class="loc-row">
+            <i class="fa-solid fa-envelope"></i>
+            <span>邮政编码：暂未提供</span>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <p>地图暂时无法显示，请联系我们获取位置信息</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-tag">联系我们</div>
+      <h2 class="section-title">随时欢迎您</h2>
+
+      <div class="contact-na">
+        <i class="fa-solid fa-circle-info"></i>
+        目前联系方式尚未完善。如需咨询商品详情、营业时间或其他问题，欢迎随时通过 WhatsApp 联系我们，我们将尽快回复！
+      </div>
+
+      <a href="https://wa.me/65" class="btn-wa-lg">
+        <i class="fa-brands fa-whatsapp"></i> 通过 WhatsApp 联系我们
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🛒 恩雅的小杂货铺</div>
+    <div class="footer-divider"></div>
+    <p>© 2026 恩雅的小杂货铺. All rights reserved.</p>
+    <p>Proudly listed on <a href="#">ShopFront SG</a></p>
+  </footer>
+
+</body>
+</html>
